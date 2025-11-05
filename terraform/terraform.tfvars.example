@@ -1,0 +1,28 @@
+# Copy this file to terraform.tfvars and update with your values
+
+project_name        = "aksmicro"
+environment         = "dev"
+location            = "eastus"
+kubernetes_version  = "1.28.3"
+
+# Node configuration
+node_count      = 2
+node_vm_size    = "Standard_B2s"
+min_node_count  = 1
+max_node_count  = 3
+
+# Network configuration
+network_plugin = "azure"
+network_policy = "azure"
+
+# Features
+enable_azure_policy   = true
+enable_log_analytics  = true
+
+# Tags
+tags = {
+  Project     = "AKS-Microservice-Assignment"
+  ManagedBy   = "Terraform"
+  Environment = "dev"
+  Owner       = "YourName"
+}

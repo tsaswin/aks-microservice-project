@@ -1,0 +1,33 @@
+# Checkov configuration file for Terraform security scanning
+
+# Framework to scan
+framework: terraform
+
+# Output format
+output: cli
+
+# Skip specific checks if needed (with justification)
+skip-check:
+  # Uncomment to skip specific checks
+  # - CKV_AZURE_4  # Ensure AKS has RBAC enabled (already enabled)
+  # - CKV_AZURE_7  # Ensure storage account is using latest TLS version
+
+# Soft-fail mode - don't fail build, just report
+soft-fail: false
+
+# Directory to scan (relative to this file)
+directory:
+  - "."
+
+# Download external modules
+download-external-modules: true
+
+# Evaluate variables
+evaluate-variables: true
+
+# Compact mode for cleaner output
+compact: true
+
+# Create a baseline file to track exceptions
+# Run: checkov -d . --create-baseline
+# baseline: .checkov.baseline

@@ -1,0 +1,95 @@
+# Grafana standalone configuration (alternative to kube-prometheus-stack)
+
+# Replicas
+replicas: 1
+
+# Image
+image:
+  repository: grafana/grafana
+  tag: "10.2.0"
+  pullPolicy: IfNotPresent
+
+# Service configuration
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 3000
+  annotations: {}
+
+# Admin user credentials
+adminUser: admin
+adminPassword: admin  # Change in production!
+
+# Persistence
+persistence:
+  enabled: true
+  size: 5Gi
+  storageClassName: default
+  accessModes:
+    - ReadWriteOnce
+
+# Resources
+resources:
+  requests:
+    memory: 128Mi
+    cpu: 100m
+  limits:
+    memory: 256Mi
+    cpu: 200m
+
+# Environment variables
+env:
+  GF_SECURITY_ADMIN_PASSWORD: admin
+  GF_INSTALL_PLUGINS: ""
+
+# Data sources
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+    - name: Prometheus
+      type: prometheus
+      access: proxy
+      url: http://prometheus-kube-prometheus-prometheus.monitoring:9090
+      isDefault: true
+      editable: true
+
+# Dashboard providers
+dashboardProviders:
+  dashboardproviders.yaml:
+    apiVersion: 1
+    providers:
+    - name: 'default'
+      orgId: 1
+      folder: ''
+      type: file
+      disableDeletion: false
+      editable: true
+      options:
+        path: /var/lib/grafana/dashboards/default
+
+# Dashboard ConfigMaps
+dashboardsConfigMaps:
+  default: "grafana-dashboards"
+
+# SMTP/Email settings for alerts
+smtp:
+  enabled: false
+  host: smtp.gmail.com:587
+  user: your-email@gmail.com
+  password: your-password
+  fromAddress: grafana@yourdomain.com
+  fromName: Grafana
+
+# Plugins to install
+plugins: []
+  # - grafana-piechart-panel
+  # - grafana-clock-panel
+
+# Ingress configuration
+ingress:
+  enabled: false
+  annotations: {}
+  hosts:
+    - grafana.example.com
+  tls: []
