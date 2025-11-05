@@ -39,11 +39,11 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   # Network profile
   network_profile {
-    network_plugin     = var.network_plugin
-    network_policy     = var.network_policy
-    service_cidr       = "10.1.0.0/16"
-    dns_service_ip     = "10.1.0.10"
-    load_balancer_sku  = "standard"
+    network_plugin    = var.network_plugin
+    network_policy    = var.network_policy
+    service_cidr      = "10.1.0.0/16"
+    dns_service_ip    = "10.1.0.10"
+    load_balancer_sku = "standard"
   }
 
   # Azure AD RBAC integration
@@ -61,13 +61,8 @@ resource "azurerm_kubernetes_cluster" "main" {
   }
 
   # Azure Policy addon
-  dynamic "azure_policy_enabled" {
-    for_each = var.enable_azure_policy ? [1] : []
-    content {
-      enabled = true
-    }
-  }
-
+  azure_policy_enabled = var.enable_azure_policy
+  
   # Maintenance window
   maintenance_window {
     allowed {
